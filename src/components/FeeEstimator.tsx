@@ -35,19 +35,19 @@ export const FeeEstimator: React.FC<FeeEstimatorProps> = ({
     let complexity = currentService.governmentBody;
 
     if (serviceId === 'e_khata') {
-      baseAgencyFee = 4500;
+      baseAgencyFee = 3999;
       govtFeeEst = 'BBMP Digital Stamp & Kaveri 2.0 Fee';
-      timeline = '7 - 10 Business Days';
+      timeline = '21 - 30 Business Days';
       complexity = 'BBMP Jurisdiction · Kaveri 2.0 Integration';
     } else if (serviceId === 'khata_transfer') {
-      baseAgencyFee = 12000;
+      baseAgencyFee = 9999;
       govtFeeEst = 'ARO Revenue Register Mutation Filing';
-      timeline = '12 - 15 Business Days';
+      timeline = '30 - 45 Business Days';
       complexity = 'BBMP Jurisdiction · Ownership Mutation';
     } else if (serviceId === 'new_khata') {
-      baseAgencyFee = 15000;
+      baseAgencyFee = 13999;
       govtFeeEst = 'First-time Municipal Assessment & PID Generation';
-      timeline = '15 - 20 Business Days';
+      timeline = '30 - 45 Business Days';
       complexity = 'BBMP Jurisdiction · Fresh Khata Allocation';
     } else if (serviceId === 'encumbrance_certificate') {
       baseAgencyFee = 1500;
@@ -55,17 +55,17 @@ export const FeeEstimator: React.FC<FeeEstimatorProps> = ({
       timeline = '3 - 5 Business Days';
       complexity = 'Department of Stamps & Registration';
     } else if (serviceId === 'bbmp_bescom') {
-      baseAgencyFee = 5000;
+      baseAgencyFee = 4449;
       govtFeeEst = 'BESCOM Consumer Ledger Update & Meter Transfer';
       timeline = '7 - 10 Business Days';
       complexity = 'BBMP - BESCOM Mutation / Name Change';
     } else if (serviceId === 'panchayat_e_khata') {
-      baseAgencyFee = 25000;
+      baseAgencyFee = 19999;
       govtFeeEst = 'E-Swathu Portal Form 9 & Form 11 Verification';
-      timeline = '15 - 20 Business Days';
+      timeline = '45 - 60 Business Days';
       complexity = 'Panchayat Jurisdiction · E-Swathu Certification';
     } else if (serviceId === 'panchayat_bescom') {
-      baseAgencyFee = 7000;
+      baseAgencyFee = 5499;
       govtFeeEst = 'Rural BESCOM Electricity Account Name Change';
       timeline = '8 - 12 Business Days';
       complexity = 'Panchayat BESCOM Mutation / Name Change';

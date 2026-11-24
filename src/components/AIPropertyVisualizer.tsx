@@ -115,7 +115,7 @@ export const AIPropertyVisualizer: React.FC<AIPropertyVisualizerProps> = ({
             'Your property has registered municipal approvals. It qualifies for streamlined digitization into the official Karnataka Kaveri 2.0 e-Khata registry.',
           recommendedServiceId: goal === 'mutation' ? 'khata_transfer' : 'e_khata',
           recommendedServiceName: goal === 'mutation' ? 'Khata Transfer (Property Mutation)' : 'BBMP e-Khata Conversion',
-          estimatedTimeline: '7 – 10 Business Days',
+          estimatedTimeline: goal === 'mutation' ? '30 – 45 Business Days' : '21 – 30 Business Days',
           departmentJurisdiction: 'BBMP Jurisdictional Ward Revenue Office (ARO)',
           mandatoryDocuments: [
             { name: 'Registered Title Deed (Sale/Gift Deed)', note: 'Certified copy showing latest registration index' },
@@ -139,7 +139,7 @@ export const AIPropertyVisualizer: React.FC<AIPropertyVisualizerProps> = ({
             'Your property is currently registered under the B-register. While eligible for a digital e-Khata identifier under Kaveri 2.0, municipal scrutiny of layout approvals and road setback clearances will be conducted.',
           recommendedServiceId: 'e_khata',
           recommendedServiceName: 'BBMP e-Khata Conversion & Scrutiny',
-          estimatedTimeline: '12 – 15 Business Days',
+          estimatedTimeline: '21 – 30 Business Days',
           departmentJurisdiction: 'BBMP Zonal Assistant Revenue Officer (ARO)',
           mandatoryDocuments: [
             { name: 'Registered Sale Deed with Parent Title Deeds', note: 'Complete chain of conveyance' },
@@ -163,7 +163,7 @@ export const AIPropertyVisualizer: React.FC<AIPropertyVisualizerProps> = ({
             'Properties with Form 9 and Form 11A require verification through the Rural E-Swathu portal. If your locality has been newly merged into Greater Bengaluru, an absorption audit is conducted.',
           recommendedServiceId: 'e_swathu',
           recommendedServiceName: 'E-Swathu & Panchayat Regularization',
-          estimatedTimeline: '15 – 20 Business Days',
+          estimatedTimeline: '45 – 60 Business Days',
           departmentJurisdiction: 'Jurisdictional Gram Panchayat / Taluk Office & BBMP',
           mandatoryDocuments: [
             { name: 'Panchayat Form 9 & Form 11A / 11B', note: 'Digital extract with official QR code' },
@@ -186,7 +186,7 @@ export const AIPropertyVisualizer: React.FC<AIPropertyVisualizerProps> = ({
             'You currently hold a registered sale deed without a municipal Khata. A fresh registration and retrospective title audit will be conducted to obtain your first government e-Khata.',
           recommendedServiceId: 'title_search',
           recommendedServiceName: 'Title Verification & Fresh Khata Filing',
-          estimatedTimeline: '15 – 20 Business Days',
+          estimatedTimeline: '30 – 45 Business Days',
           departmentJurisdiction: 'Sub-Registrar Office & Jurisdictional BBMP Ward',
           mandatoryDocuments: [
             { name: 'Registered Sale Deed with Registration Seal', note: 'Original registered document' },
@@ -226,10 +226,10 @@ export const AIPropertyVisualizer: React.FC<AIPropertyVisualizerProps> = ({
           'Regarding Missing Mother Deeds: Under Karnataka property regulations, a clear 30-year unbroken title chain is essential for seamless sale deed registration and bank loans. If prior deeds are missing, our legal advocates can trace previous volume and page numbers at the Sub-Registrar office to apply for certified copies (CC) directly from department archives.';
       } else if (qLower.includes('time') || qLower.includes('how long') || qLower.includes('days')) {
         ans =
-          'Processing Timelines: Standard digital BBMP e-Khata conversions typically take 7 to 10 business days when all title deeds and tax receipts are in order. Khata transfers (mutation) take approximately 12 to 15 business days. Complex cases involving missing parent deeds or Gram Panchayat E-Swathu transitions may take up to 20 business days.';
+          'Processing Timelines: BBMP e-Khata takes 21 to 30 business days. BBMP Khata Transfer and New Khata take 30 to 45 business days. Panchayat E-Khata takes 45 to 60 business days. BESCOM meter mutations take 7 to 12 business days.';
       } else if (qLower.includes('cost') || qLower.includes('fee') || qLower.includes('price')) {
         ans =
-          'Fee Structure: PropService Solutions charges fixed, transparent facilitation fees: BBMP e-Khata (₹4,500), Khata Transfer (₹6,500), Encumbrance Certificate Search (₹2,500), and 30-Year Legal Title Search (₹8,500). All official government statutory stamp fees and municipal cess are billed at actuals with official government receipts provided.';
+          'Fee Structure: PropService Solutions charges fixed, transparent facilitation fees: BBMP e-Khata (₹3,999), BBMP Khata Transfer (₹9,999), BBMP New Khata (₹13,999), BBMP BESCOM (₹4,449), Panchayat E-Khata (₹19,999), and Panchayat BESCOM (₹5,499). All official government statutory stamp fees and municipal cess are billed at actuals with official government receipts provided.';
       } else {
         ans =
           `Based on Karnataka property regulations and BBMP bylaws, your inquiry regarding "${customQuestion}" requires cross-referencing your property's title deed with municipal revenue records. Our senior property advocates can review your specific documents, identify any registration checkpoints under Kaveri 2.0, and guide you through the process without any government office queues.`;
