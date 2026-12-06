@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { X, CheckCircle2, ShieldCheck, Calendar, Clock, MapPin } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, CheckCircle2, ShieldCheck, Loader2 } from 'lucide-react';
 import { SERVICES_LIST, BBMP_ZONES } from '../data/propServiceData';
+import { submitConsultation } from '../utils/submitConsultation';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -20,19 +21,45 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [locality, setLocality] = useState('');
-  const [timeSlot, setTimeSlot] = useState('Morning (10 AM - 1 PM)');
+  const [timeSlot, setTimeSlot] = useState('Morning (10:00 AM – 1:00 PM)');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+
+  useEffect(() => {
+    setSelectedService(initialServiceId);
+  }, [initialServiceId]);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !phone) {
       onNotify('Please enter your name and contact phone number.');
       return;
     }
-    setIsSuccess(true);
-    onNotify(`Service consultation booked for ${name}! Our team will call to confirm details.`);
+
+    const serviceObj = SERVICES_LIST.find((s) => s.id === selectedService);
+    const zoneObj = BBMP_ZONES.find((z) => z.id === selectedZone);
+
+    setIsSubmitting(true);
+    try {
+      await submitConsultation({
+        source: 'Booking Modal',
+        name,
+        phone,
+        serviceName: serviceObj ? `${serviceObj.name} (${serviceObj.priceFormatted})` : selectedService,
+        zoneName: zoneObj ? zoneObj.name : selectedZone,
+        locality,
+        timeSlot,
+      });
+      setIsSuccess(true);
+      onNotify(`Service consultation booked for ${name}! Our team will call to confirm details.`);
+    } catch (error) {
+      console.error('Booking submission failed:', error);
+      onNotify('Could not send booking online. Please call or WhatsApp +91 99054 00269.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -191,9 +218,17 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
             <button
               type="submit"
-              className="w-full rounded-md bg-neutral-950 py-3 text-center text-xs font-bold text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
+              disabled={isSubmitting}
+              className="w-full rounded-md bg-neutral-950 py-3 text-center text-xs font-bold text-white transition-colors hover:bg-neutral-800 disabled:opacity-60 disabled:cursor-not-allowed dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 flex items-center justify-center gap-2"
             >
-              Confirm Service Booking
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>Sending Booking...</span>
+                </>
+              ) : (
+                <span>Confirm Service Booking</span>
+              )}
             </button>
           </form>
         )}

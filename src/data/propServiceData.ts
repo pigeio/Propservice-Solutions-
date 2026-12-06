@@ -15,7 +15,7 @@ export const COMPANY_INFO = {
   phoneFormatted: '+91 99054 00269',
   phoneHref: 'tel:+919905400269',
   whatsappHref: 'https://wa.me/919905400269?text=Hello%20PropService%20Solutions%2C%20I%20need%20assistance%20with%20BBMP%20e-Khata%20and%20property%20documentation%20in%20Bengaluru.',
-  email: 'info@propservicesolutions.com',
+  email: 'help@propservice.in',
   officeAddress: 'HSR Layout Sector 2, Bengaluru, Karnataka 560102',
   operatingHours: 'Monday – Saturday: 9:30 AM – 7:30 PM IST',
   serviceCoverage: 'All 8 BBMP Zones, BDA Layouts & Gram Panchayat Properties across Greater Bengaluru',

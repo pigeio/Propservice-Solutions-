@@ -8,9 +8,11 @@ import {
   CheckCircle2,
   ExternalLink,
   MessageSquare,
+  Loader2,
 } from 'lucide-react';
 import { COMPANY_INFO, SERVICES_LIST, BBMP_ZONES } from '../data/propServiceData';
 import { AuroraGlow } from './AuroraGlow';
+import { submitConsultation } from '../utils/submitConsultation';
 
 interface ContactSectionProps {
   onNotify: (msg: string) => void;
@@ -18,6 +20,7 @@ interface ContactSectionProps {
 
 export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -28,14 +31,36 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
     notes: '',
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.phone) {
       onNotify('Please provide your name and phone number.');
       return;
     }
-    setFormSubmitted(true);
-    onNotify('Consultation request received! Our documentation manager will call you within 2 hours.');
+
+    const serviceObj = SERVICES_LIST.find((s) => s.id === formData.service);
+    const zoneObj = BBMP_ZONES.find((z) => z.id === formData.zone);
+
+    setIsSubmitting(true);
+    try {
+      await submitConsultation({
+        source: 'Contact Form',
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        serviceName: serviceObj ? `${serviceObj.name} (${serviceObj.priceFormatted})` : formData.service,
+        zoneName: zoneObj ? zoneObj.name : formData.zone,
+        locality: formData.locality,
+        notes: formData.notes,
+      });
+      setFormSubmitted(true);
+      onNotify('Consultation request received! Our documentation manager will call you within 2 hours.');
+    } catch (error) {
+      console.error('Contact form submission failed:', error);
+      onNotify('Could not send request online. Please call or WhatsApp +91 99054 00269.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -287,10 +312,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
 
                 <button
                   type="submit"
-                  className="w-full rounded-md bg-neutral-950 py-3 text-center text-xs font-bold text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 flex items-center justify-center gap-2"
+                  disabled={isSubmitting}
+                  className="w-full rounded-md bg-neutral-950 py-3 text-center text-xs font-bold text-white transition-colors hover:bg-neutral-800 disabled:opacity-60 disabled:cursor-not-allowed dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 flex items-center justify-center gap-2"
                 >
-                  <Send className="h-3.5 w-3.5" />
-                  <span>Submit Service Request</span>
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      <span>Sending Request...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-3.5 w-3.5" />
+                      <span>Submit Service Request</span>
+                    </>
+                  )}
                 </button>
               </form>
             )}
